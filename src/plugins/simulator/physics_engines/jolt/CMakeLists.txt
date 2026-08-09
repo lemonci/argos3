@@ -32,6 +32,7 @@ set(ARGOS3_HEADERS_PLUGINS_SIMULATOR_PHYSICS_ENGINES_JOLT
   jolt_engine.h
   jolt_model.h
   jolt_single_body_object_model.h
+  jolt_scenery_mesh_model.h
   jolt_shape_manager.h
   jolt_plugin.h
   jolt_floor_plugin.h
@@ -47,6 +48,7 @@ set(ARGOS3_SOURCES_PLUGINS_SIMULATOR_PHYSICS_ENGINES_JOLT
   jolt_engine.cpp
   jolt_model.cpp
   jolt_single_body_object_model.cpp
+  jolt_scenery_mesh_model.cpp
   jolt_shape_manager.cpp
   jolt_floor_plugin.cpp
   jolt_gravity_plugin.cpp

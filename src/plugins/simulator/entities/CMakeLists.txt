@@ -20,8 +20,10 @@ set(ARGOS3_HEADERS_PLUGINS_SIMULATOR_ENTITIES
   perspective_camera_equipped_entity.h
   proximity_sensor_equipped_entity.h
   quadrotor_entity.h
+  mesh_geometry.h
   rab_equipped_entity.h
   rotor_equipped_entity.h
+  scenery_mesh_entity.h
   simple_radio_entity.h
   simple_radio_equipped_entity.h
   tag_entity.h
@@ -50,8 +52,10 @@ set(ARGOS3_SOURCES_PLUGINS_SIMULATOR_ENTITIES
   perspective_camera_equipped_entity.cpp
   proximity_sensor_equipped_entity.cpp
   quadrotor_entity.cpp
+  mesh_geometry.cpp
   rab_equipped_entity.cpp
   rotor_equipped_entity.cpp
+  scenery_mesh_entity.cpp
   simple_radio_entity.cpp
   simple_radio_equipped_entity.cpp
   tag_entity.cpp

@@ -49,6 +49,15 @@ and the new components are opt-in from the XML configuration.
 * *Jolt physics engine* (+src/plugins/simulator/physics_engines/jolt+), a 3D engine
   mirroring dynamics3d and built on Jolt Physics, compiled in deterministic
   mode. Opt-in at build time with +-DARGOS_BUILD_JOLT=ON+.
+* *Scenery mesh entity* (+<scenery_mesh>+), static environments that collide
+  against a glTF model's own triangles instead of against box proxies, so a
+  building keeps its doorways and a kerb keeps its height. It is a normal ARGoS
+  entity, which is what makes range sensors see it. Foliage and fabric are
+  filtered out by material name, since art assets model them as flat cards that
+  the renderer sees through and physics would not; and triangles are emitted in
+  both windings by default, because engines treat them as one-sided and an
+  imported asset's reversed faces otherwise become walls a robot can enter but
+  not leave. Jolt is currently the only engine that takes it.
 * *Generic IMU and odometry sensors* (+src/plugins/robots/generic+). The IMU
   reports body-frame angular velocity and linear acceleration with configurable
   noise and bias random walks. The odometry sensor perturbs locally measured

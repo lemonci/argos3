@@ -1,0 +1,81 @@
+<?xml version="1.0" ?>
+<argos-configuration>
+
+  <!--
+      Regression test: <scenery_mesh> collides against the model's own
+      triangles, and ARGoS sensors can see it.
+
+      A foot-bot drives along +x into a wall loaded from wall.gltf. The
+      wall's near face is at x = 0.9, so a robot of radius 0.085 must
+      come to rest at x = 0.815 and no further.
+
+      The wall in the asset is wound inside out on purpose. Physics
+      engines treat mesh triangles as one-sided and Jolt offers no
+      per-shape override, so an imported asset with reversed faces
+      gives walls a robot can drive into and not back out of. The
+      entity absorbs that by emitting both windings, which is what
+      double_sided does; this same file is configured a second time
+      with it off, where the robot must sail straight through.
+
+      The ray-cast check in the loop functions matters as much as the
+      collision one: the whole reason this is an ARGoS entity and not a
+      bare Jolt body is that CheckIntersectionWithRay drops hits on
+      bodies with no user data, so scenery added the way the <floor>
+      plugin adds its body would stop robots while telling their range
+      sensors the way was clear.
+  -->
+
+  <framework>
+    <system threads="0" />
+    <experiment length="20" ticks_per_second="10" random_seed="21" />
+  </framework>
+
+  <controllers>
+    <footbot_drive_controller library="@DRIVE_CONTROLLER_LIB@"
+                              id="fdc">
+      <actuators>
+        <differential_steering implementation="default" />
+      </actuators>
+      <sensors />
+      <params />
+    </footbot_drive_controller>
+  </controllers>
+
+  <loop_functions library="@CMAKE_CURRENT_BINARY_DIR@/libscenery_mesh_loop_functions"
+                  label="scenery_mesh_loop_functions"
+                  wall_face="0.9"
+                  stop_tolerance="0.03"
+                  expect_stop="@EXPECT_STOP@"
+                  expect_proximity="@EXPECT_PROXIMITY@" />
+
+  <arena size="6, 4, 2" center="0,0,1">
+    <foot-bot id="fb">
+      <body position="-0.5,0,0" orientation="0,0,0" />
+      <controller config="fdc" />
+    </foot-bot>
+    <!-- Written Z-up, so no orientation is needed to stand it upright.
+         A real glTF export is Y-up and wants orientation="0,0,90";
+         that path is exercised by the Bistro demo. -->
+    <scenery_mesh id="wall" model="@TEST_MESH@"
+                  double_sided="@DOUBLE_SIDED@"
+                  exclude_material="@EXCLUDE_MATERIAL@"
+                  include_material="@INCLUDE_MATERIAL@">
+      <body position="0,0,0" orientation="0,0,0" />
+    </scenery_mesh>
+  </arena>
+
+  <physics_engines>
+    <jolt id="jolt" iterations="10" threads="1">
+      <floor height="0" />
+      <gravity g="9.81" />
+    </jolt>
+  </physics_engines>
+
+  <media>
+    <led id="leds" index="grid" grid_size="3,3,3" />
+    <range_and_bearing id="rab" index="grid" grid_size="3,3,3" />
+  </media>
+
+  <!-- No visualization: this test must run fully headless -->
+
+</argos-configuration>
